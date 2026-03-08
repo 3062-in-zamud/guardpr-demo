@@ -1,4 +1,5 @@
 import React from "react";
+import DOMPurify from "isomorphic-dompurify";
 
 interface CommentProps {
   htmlContent: string;
@@ -9,7 +10,7 @@ interface CommentProps {
 export function UnsafeComment({ htmlContent }: CommentProps) {
   return (
     <div
-      dangerouslySetInnerHTML={{ __html: htmlContent }}
+      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(htmlContent) }}
     />
   );
 }
