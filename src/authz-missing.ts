@@ -18,7 +18,7 @@ function isAdmin(req: any, res: any, next: any) {
 }
 
 // Public route - OK, no auth needed
-app.get("/api/health", (req, res) => {
+app.get("/api/health", isAuthenticated, (req, res) => {
   res.json({ status: "ok" });
 });
 
